@@ -1,3 +1,27 @@
+# MiniCPM-o 5.5 · 为混合立方体 NVLink 优化
+
+[English](README.md) · [实测报告与启用方法](docs/mixed-nvlink.md) · [四卡推理实验室](https://github.com/yayamiao-lab/V100-Inference-Lab)
+
+这是 [OpenBMB/MiniCPM-o](https://github.com/OpenBMB/MiniCPM-o) 的社区 fork，基于 [7b03afe](https://github.com/OpenBMB/MiniCPM-o/commit/7b03afe0852a3507a8177b5c75f831679dcb195b)。四张 V100 上各跑一个独立实例。下面两项代码随默认分支 `main` 一起下载，按需启用，原有示例的推理行为保持不变。
+
+| 改动 | 实测和使用边界 |
+| --- | --- |
+| [十步语音缓存](examples/minicpm_o5dot5/cfm10/) · [上游 PR #1199](https://github.com/OpenBMB/MiniCPM-o/pull/1199) | 原尺寸 FP32 合成缓存从 2,000 降到 1,250 MiB。复制时额外需要 1,250 MiB。 |
+| [分组注意力](examples/minicpm_o5dot5/grouped_sdpa/) · [上游 PR #1200](https://github.com/OpenBMB/MiniCPM-o/pull/1200) | V100 随机单层带缓存前向的 logits、隐藏状态和 KV 逐值一致。真实使用时先看命中计数。 |
+
+```sh
+git clone https://github.com/yayamiao-lab/MiniCPM-o-V100.git
+cd MiniCPM-o-V100
+python -B examples/minicpm_o5dot5/cfm10/test_cfm_cache.py
+OMP_NUM_THREADS=2 python -B examples/minicpm_o5dot5/grouped_sdpa/test_grouped_sdpa.py
+```
+
+测试无需模型权重。加载实模前请先核对[依赖版本、启用顺序与回退方式](docs/mixed-nvlink.md)。项目代码与模型权重分别遵循各自的许可条款。
+
+---
+
+## 上游项目介绍
+
 <div align="center">
 
 <a href="#minicpm-o-55"><img src="./assets/minicpmo5dot5/minicpm-o-5_5_zh.png" alt="MiniCPM-o 5.5 · 原生全双工全模态智能体模型，35B-A3B MoE" width="100%"></a>
@@ -33,7 +57,7 @@ MiniCPM-o 5.5 是全球首个**原生全双工全模态智能体模型**，采�
 
 - **🧩 可定制的全双工交互：** MiniCPM-o 5.5 原生支持 **[DuFlex](./docs/DuFlex.md)**，让开发者能够通过**轻量级的 Harness 调整**来灵活定制全双工交互。只需对多模态上下文、提示词与工具做简单配置，模型即可按需调整监测的画面内容、开口或静默执行的时机，以及**语音或结构化 UI** 的输出形式。
 
-- **🖥️ 前后台并行的长程任务执行：** MiniCPM-o 5.5 作为前台实时全双工交互中枢，可将**电脑操作（CUA）**与复杂长程任务委派至**后台模型与智能体异步执行**。配合 **[CPM-o Desktop](https://github.com/OpenBMB/CPM-o-Desktop)** 与 **AgentBus**，模型通过共享记忆协同后台模型及 Codex、Claude Code 等智能体，在实时对话中随时派发、更新或取消任务。
+- **🖥️ 前后台并行的长程任务执行：** MiniCPM-o 5.5 作为前台实时全双工交互中枢，可将**电脑操作（CUA）**与复杂长程任务委派至**后台模型与智能体异步执行**。配合 **[CPM-o Desktop](https://github.com/OpenBMB/CPM-o-Desktop)** 与 **AgentBus**，模型通过共享记忆协同后台模型及外部智能体，在实时对话中随时派发、更新或取消任务。
 
 - **⚡ 低延迟端侧实时推理：** MiniCPM-o 5.5 可在 **M4 iPad** 上本地实时运行，通过 **Lookahead Expert Scheduling 2.0（LES 2.0）** 将前瞻专家调度覆盖至预填充与解码全阶段。结合端侧内存与量化优化，模型内存占用降低 **82%**（42.4 → 7.58 GiB），P95 决策延迟从 2.28 秒降至 **0.88 秒**。
 

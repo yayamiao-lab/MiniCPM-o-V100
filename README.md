@@ -1,3 +1,27 @@
+# MiniCPM-o 5.5 on V100 · Hybrid Cube NVLink
+
+[中文](README_zh.md) · [Measurements & setup / 实测报告](docs/mixed-nvlink.md) · [V100 Inference Lab](https://github.com/yayamiao-lab/V100-Inference-Lab)
+
+**This is a community fork of [OpenBMB/MiniCPM-o](https://github.com/OpenBMB/MiniCPM-o)** based on [7b03afe](https://github.com/OpenBMB/MiniCPM-o/commit/7b03afe0852a3507a8177b5c75f831679dcb195b). It includes two opt-in examples for streaming on a 32 GB Tesla V100. Each instance uses one GPU. We tested independent streams on the four-card Hybrid Cube machine.
+
+| Included on `main` | What to check first |
+| --- | --- |
+| [Ten-step Token2wav cache](examples/minicpm_o5dot5/cfm10/) · [PR #1199](https://github.com/OpenBMB/MiniCPM-o/pull/1199) | An original-size FP32 test buffer went from 2,000 to 1,250 MiB. Allow 1,250 MiB extra during the copy. |
+| [Grouped SDPA](examples/minicpm_o5dot5/grouped_sdpa/) · [PR #1200](https://github.com/OpenBMB/MiniCPM-o/pull/1200) | On Volta, a cached one-layer test matched logits, hidden states and KV exactly. Check the hit counter when running real streams. |
+
+```sh
+git clone https://github.com/yayamiao-lab/MiniCPM-o-V100.git
+cd MiniCPM-o-V100
+python -B examples/minicpm_o5dot5/cfm10/test_cfm_cache.py
+OMP_NUM_THREADS=2 python -B examples/minicpm_o5dot5/grouped_sdpa/test_grouped_sdpa.py
+```
+
+The tests use synthetic data. See the [tested dependency versions and activation steps](docs/mixed-nvlink.md) before loading weights. The upstream examples below keep their original behavior. Upstream code and model licenses continue to apply.
+
+---
+
+## Upstream project
+
 <div align="center">
 
 <a href="#minicpm-o-55"><img src="./assets/minicpmo5dot5/minicpm-o-5_5.png" alt="MiniCPM-o 5.5 · Native full-duplex omni-modal agent model, 35B-A3B MoE" width="100%"></a>
@@ -33,7 +57,7 @@ MiniCPM-o 5.5 is the world's first **native full-duplex omni-modal agent model**
 
 - **🧩 Customizable full-duplex interaction:** MiniCPM-o 5.5 natively supports **[DuFlex](./docs/DuFlex_en.md)**, enabling flexible customization of full-duplex interactions through **lightweight harness adjustments**. With simple configurations to multimodal context, prompts, and tools, the model adapts what it monitors, when it speaks or acts silently, and whether it outputs **speech or structured UI**.
 
-- **🖥️ Parallel foreground and background execution:** MiniCPM-o 5.5 acts as a real-time full-duplex front-end while **delegating computer use (CUA)** and long-horizon tasks to **background models and agents**. Through **[CPM-o Desktop](https://github.com/OpenBMB/CPM-o-Desktop)** and **AgentBus**, it coordinates background models and external agents (e.g., Codex, Claude Code) over shared memory to dispatch, update, or cancel tasks during live conversation.
+- **🖥️ Parallel foreground and background execution:** MiniCPM-o 5.5 acts as a real-time full-duplex front-end while **delegating computer use (CUA)** and long-horizon tasks to **background models and agents**. Through **[CPM-o Desktop](https://github.com/OpenBMB/CPM-o-Desktop)** and **AgentBus**, it coordinates background models and external agents over shared memory to dispatch, update, or cancel tasks during live conversation.
 
 - **⚡ Low-latency on-device inference:** MiniCPM-o 5.5 runs in real time locally on **M4 iPad**, accelerated by **Lookahead Expert Scheduling 2.0 (LES 2.0)** across both prefill and decoding. Combined with on-device memory and quantization optimizations, it cuts memory use by **82%** (42.4 → 7.58 GiB) and P95 decision latency from 2.28 s to **0.88 s**.
 
