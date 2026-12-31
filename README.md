@@ -1,6 +1,6 @@
 # MiniCPM-o 5.5 on V100 · Hybrid Cube NVLink
 
-[中文](README_zh.md) · [Measurements & setup / 实测报告](docs/mixed-nvlink.md) · [V100 Inference Lab](https://github.com/yayamiao-lab/V100-Inference-Lab)
+[中文](README_zh.md) · [Examples 0.1.0](CHANGELOG.md) · [Measurements & setup / 实测报告](docs/mixed-nvlink.md) · [V100 Inference Lab](https://github.com/yayamiao-lab/V100-Inference-Lab)
 
 **This is a community fork of [OpenBMB/MiniCPM-o](https://github.com/OpenBMB/MiniCPM-o)** based on [7b03afe](https://github.com/OpenBMB/MiniCPM-o/commit/7b03afe0852a3507a8177b5c75f831679dcb195b). It includes two opt-in examples for streaming on a 32 GB Tesla V100. Each instance uses one GPU. We tested independent streams on the four-card Hybrid Cube machine.
 

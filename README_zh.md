@@ -1,6 +1,6 @@
 # MiniCPM-o 5.5 · 为混合立方体 NVLink 优化
 
-[English](README.md) · [实测报告与启用方法](docs/mixed-nvlink.md) · [四卡推理实验室](https://github.com/yayamiao-lab/V100-Inference-Lab)
+[English](README.md) · [示例 0.1.0 变更记录](CHANGELOG.md) · [实测报告与启用方法](docs/mixed-nvlink.md) · [四卡推理实验室](https://github.com/yayamiao-lab/V100-Inference-Lab)
 
 这是 [OpenBMB/MiniCPM-o](https://github.com/OpenBMB/MiniCPM-o) 的社区 fork，基于 [7b03afe](https://github.com/OpenBMB/MiniCPM-o/commit/7b03afe0852a3507a8177b5c75f831679dcb195b)。四张 V100 上各跑一个独立实例。下面两项代码随默认分支 `main` 一起下载，按需启用，原有示例的推理行为保持不变。
 

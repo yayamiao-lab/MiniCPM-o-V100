@@ -1,6 +1,6 @@
 # MiniCPM-o 5.5 on Volta · 混合立方体实测
 
-[English README](../README.md) · [中文首页](../README_zh.md) · [上游 OpenBMB/MiniCPM-o](https://github.com/OpenBMB/MiniCPM-o/tree/7b03afe0852a3507a8177b5c75f831679dcb195b)
+[English README](../README.md) · [中文首页](../README_zh.md) · [示例 0.1.0 变更记录](../CHANGELOG.md) · [上游 OpenBMB/MiniCPM-o](https://github.com/OpenBMB/MiniCPM-o/tree/7b03afe0852a3507a8177b5c75f831679dcb195b)
 
 **First try the cache change if startup memory permits.** With an original-size FP32 buffer, the ten-step copy saved 750 MiB after temporarily using an additional 1,250 MiB. For long FP16 streams, inspect the SDPA hit counter and repeat the cached forward check. The current examples are opt-in. The earlier service measurements below include additional runtime changes and cannot be attributed to these examples alone.
 
